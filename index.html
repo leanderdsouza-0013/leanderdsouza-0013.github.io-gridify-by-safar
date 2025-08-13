@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="gridifyApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gridify By Safar - CSS Grid Visualizer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="frontend/css/style.css" />
+</head>
+<body ng-controller="GridController">
+
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <img src="frontend/images/safarlogo1.png" alt="Safar 2.0 Logo" width="100">
+    <div class="navbar-links">
+      <div id="google_translate_element" style="float: right; padding: 10px;"></div>
+    </div>
+  </nav>
+  <br><br><br><br><br><br><br><br><br><br>
+  <main class="main-content container">
+    <h1>Gridify - CSS Grid Visualizer</h1>
+    <p>Visual tool to design and preview CSS Grid layouts interactively</p>
+
+    <section class="grid-settings">
+      <h3>Grid Settings</h3>
+
+      <label>
+        Columns (comma separated, e.g. 100px, 1fr, 2fr):
+		<br>
+        <input type="text" ng-model="gridTemplateColumns" placeholder="e.g. 100px, 1fr, 2fr" />
+      </label>
+<br>
+      <label>
+	  <br>
+        Rows (comma separated):
+        <input type="text" ng-model="gridTemplateRows" placeholder="e.g. 100px, auto, 50px" />
+      </label>
+<br>
+      <label>
+	  <br>
+        Gap (e.g. 10px):
+        <input type="text" ng-model="gridGap" placeholder="e.g. 10px" />
+      </label>
+<br>
+      <label>
+	  <br>
+        Number of Items:
+        <input type="number" min="1" ng-model="itemCount" />
+      </label>
+<br>
+      <label>
+	  <br>
+        Justify Items:
+        <select ng-model="justifyItems">
+          <option value="start">Start</option>
+          <option value="center">Center</option>
+          <option value="end">End</option>
+          <option value="stretch">Stretch</option>
+        </select>
+      </label>
+<br>
+      <label>
+	  <br>
+        Align Items:
+        <select ng-model="alignItems">
+          <option value="start">Start</option>
+          <option value="center">Center</option>
+          <option value="end">End</option>
+          <option value="stretch">Stretch</option>
+        </select>
+      </label>
+
+      <div class="presets">
+	  <br>
+        <strong>Presets:</strong>
+        <button type="button" ng-click="loadPreset('twoCol')">2 Columns</button>
+        <button type="button" ng-click="loadPreset('threeCol')">3 Columns</button>
+        <button type="button" ng-click="loadPreset('fourCol')">4 Columns</button>
+      </div>
+    </section>
+	<br>
+
+    <section class="grid-preview"
+      ng-style="{
+        'display': 'grid',
+        'grid-template-columns': gridTemplateColumns,
+        'grid-template-rows': gridTemplateRows,
+        'gap': gridGap,
+        'justify-items': justifyItems,
+        'align-items': alignItems
+      }">
+
+      <div class="grid-item" ng-repeat="item in items track by $index">
+        Item {{$index + 1}}
+      </div>
+
+    </section>
+
+  </main>
+<br><br><br>
+  <footer class="footer" role="contentinfo">
+    <p>© 2025 Gridify By Safar</p>
+    <p>
+      Contact:
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dslean13@gmail.com"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Send email to dslean13@gmail.com (opens in new tab)">
+        dslean13@gmail.com
+      </a> |
+      <a href="tel:+918421327273" aria-label="Call +91 84213 27273">+91 84213 27273</a>
+    </p>
+  </footer>
+
+  <script src="https://unpkg.com/angular@1.8.3/angular.min.js"></script>
+  <script src="frontend/js/index.js"></script>
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({ pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL }, 'google_translate_element');
+    }
+  </script>
+  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
+
